@@ -370,6 +370,13 @@ def small(c):
 
 
 # Japanese
+def _romaji_rows(rows, vowels, endings):
+    """Pair each stem with the small kana for the supported vowels."""
+    return {prefix + vowel: stem + ending
+            for prefix, stem in rows.items()
+            for vowel, ending in zip(vowels, endings)}
+
+
 _KANA = {
     "a": "あ", "i": "い", "u": "う", "e": "え", "o": "お",
     "ka": "か", "ki": "き", "ku": "く", "ke": "け", "ko": "こ",
@@ -380,23 +387,27 @@ _KANA = {
     "ma": "ま", "mi": "み", "mu": "む", "me": "め", "mo": "も",
     "ya": "や", "yu": "ゆ", "yo": "よ",
     "ra": "ら", "ri": "り", "ru": "る", "re": "れ", "ro": "ろ",
-    "wa": "わ", "wo": "を", "n'": "ん",
+    "wa": "わ", "wi": "うぃ", "we": "うぇ", "wo": "を", "n'": "ん",
     "ga": "が", "gi": "ぎ", "gu": "ぐ", "ge": "げ", "go": "ご",
     "za": "ざ", "ji": "じ", "zi": "じ", "zu": "ず", "ze": "ぜ", "zo": "ぞ",
     "da": "だ", "di": "ぢ", "du": "づ", "de": "で", "do": "ど",
     "ba": "ば", "bi": "び", "bu": "ぶ", "be": "べ", "bo": "ぼ",
     "pa": "ぱ", "pi": "ぴ", "pu": "ぷ", "pe": "ぺ", "po": "ぽ",
-    "kya": "きゃ", "kyu": "きゅ", "kyo": "きょ", "sha": "しゃ", "shu": "しゅ", "sho": "しょ",
-    "sya": "しゃ", "syu": "しゅ", "syo": "しょ", "cha": "ちゃ", "chu": "ちゅ", "cho": "ちょ",
-    "tya": "ちゃ", "tyu": "ちゅ", "tyo": "ちょ", "nya": "にゃ", "nyu": "にゅ", "nyo": "にょ",
-    "hya": "ひゃ", "hyu": "ひゅ", "hyo": "ひょ", "mya": "みゃ", "myu": "みゅ", "myo": "みょ",
-    "rya": "りゃ", "ryu": "りゅ", "ryo": "りょ", "gya": "ぎゃ", "gyu": "ぎゅ", "gyo": "ぎょ",
-    "ja": "じゃ", "ju": "じゅ", "jo": "じょ", "jya": "じゃ", "jyu": "じゅ", "jyo": "じょ",
-    "bya": "びゃ", "byu": "びゅ", "byo": "びょ", "pya": "ぴゃ", "pyu": "ぴゅ", "pyo": "ぴょ",
+    "sha": "しゃ", "shu": "しゅ", "sho": "しょ", "cha": "ちゃ", "chu": "ちゅ", "cho": "ちょ",
+    "ja": "じゃ", "ju": "じゅ", "jo": "じょ",
+    **_romaji_rows({
+        "ky": "き", "sy": "し", "ty": "ち", "ny": "に", "hy": "ひ", "my": "み", "ry": "り",
+        "gy": "ぎ", "jy": "じ", "zy": "じ", "dy": "ぢ", "by": "び", "py": "ぴ", "cy": "ち",
+        "fy": "ふ", "vy": "ゔ", "th": "て", "dh": "で", "xy": "", "ly": "",
+    }, "aiueo", "ゃぃゅぇょ"),
+    **_romaji_rows({
+        "ts": "つ", "wh": "う", "kw": "く", "gw": "ぐ", "sw": "す", "tw": "と", "dw": "ど", "hw": "ふ",
+    }, "aieo", "ぁぃぇぉ"),
     "fa": "ふぁ", "fi": "ふぃ", "fe": "ふぇ", "fo": "ふぉ", "vu": "ゔ", "va": "ゔぁ", "vi": "ゔぃ",
-    "ve": "ゔぇ", "vo": "ゔぉ", "she": "しぇ", "je": "じぇ", "che": "ちぇ", "thi": "てぃ", "dhi": "でぃ",
+    "ve": "ゔぇ", "vo": "ゔぉ", "she": "しぇ", "je": "じぇ", "che": "ちぇ",
     "xa": "ぁ", "xi": "ぃ", "xu": "ぅ", "xe": "ぇ", "xo": "ぉ", "la": "ぁ", "li": "ぃ", "lu": "ぅ",
-    "le": "ぇ", "lo": "ぉ", "xya": "ゃ", "xyu": "ゅ", "xyo": "ょ", "xtsu": "っ", "xtu": "っ", "-": "ー",
+    "le": "ぇ", "lo": "ぉ", "xwa": "ゎ", "lwa": "ゎ", "xka": "ヵ", "lka": "ヵ", "xke": "ヶ", "lke": "ヶ",
+    "xtsu": "っ", "xtu": "っ", "ltsu": "っ", "ltu": "っ", "-": "ー",
 }
 _PREFIXES = {k[:i] for k in _KANA for i in range(1, len(k) + 1)} | {"tc"}
 JA_PUNCT = {",": "、", ".": "。", "?": "？", "!": "！", "[": "「", "]": "」", "-": "ー"}
