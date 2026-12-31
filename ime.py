@@ -824,11 +824,10 @@ class Composer:
 
     def _flush_romaji(self):
         if self.romaji and self.romaji.buf:
+            # flush() clears the buffer even when it has no kana replacement.
+            pending = self.romaji.buf
             res = self.romaji.flush()
-            if res:
-                self.units.extend(res[1])
-            elif self.romaji.buf:
-                self.units.extend(self.romaji.buf)
+            self.units.extend(res[1] if res else pending)
             self.romaji.reset()
 
     def back(self):
